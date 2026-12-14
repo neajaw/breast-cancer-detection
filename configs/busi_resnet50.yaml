@@ -1,0 +1,21 @@
+# Baseline for comparison: ResNet-50 on BUSI
+seed: 42
+
+data:
+  root: data/processed
+  img_size: 224
+  batch_size: 32
+  positive_class: malignant
+  balance: weights
+
+model:
+  name: resnet50
+  pretrained: true
+  dropout: 0.3
+
+train:
+  epochs: 30
+  lr: 0.0001
+  weight_decay: 0.0001
+  patience: 7
+  output_dir: outputs/busi_resnet50

@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "data": {
+    "root": "data/processed",
+    "img_size": 224,
+    "batch_size": 32,
+    "num_workers": 2,
+    "positive_class": "malignant",
+    "balance": "weights"
+  },
+  "model": {
+    "name": "efficientnet_b0",
+    "pretrained": true,
+    "dropout": 0.3
+  },
+  "train": {
+    "epochs": 30,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "patience": 7,
+    "amp": true,
+    "output_dir": "outputs/busi_efficientnet"
+  }
+}
