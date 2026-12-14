@@ -1,0 +1,21 @@
+# data & outputs (never commit medical images or large checkpoints)
+data/
+outputs/
+predictions/
+*.pt
+*.pth
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
