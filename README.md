@@ -118,7 +118,8 @@ Raw numbers are in [`results/busi_efficientnet/`](results/busi_efficientnet/).
   benign, so sensitivity (71.9%) is clearly lower than specificity (93.0%). For a screening tool this is the
   error that matters most. Sensitivity was 87.5% on the validation set, which shows how much a small test
   set (32 malignant cases) can move this number.
-- **No malignant image was called normal**, and only 1 of 20 normal images was called benign.
+- **No malignant image was called normal.** Of the 20 normal images, 17 were correct,
+  1 was called benign and 2 malignant.
 - **Grad-CAM checks out:** on the malignant test images, the heatmaps sit on the lesion rather than on
   text labels or the image border.
 
