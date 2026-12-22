@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Breast cancer detection from ultrasound images with transfer learning and Grad-CAM"
+authors:
+  - family-names: Rakhine
+    given-names: Nea Jaw
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/neajaw/breast-cancer-detection"
+keywords:
+  - medical imaging
+  - breast ultrasound
+  - BUSI
+  - transfer learning
+  - explainable AI
+  - Grad-CAM
