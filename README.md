@@ -171,6 +171,9 @@ breast-cancer-detection/
 
 - BUSI is small (780 images) and comes from a single hospital, so results may not carry over to other
   scanners or populations. External validation is needed.
+- BUSI contains duplicate images: Pawłowska et al. (2023) list 235 duplicated lesion images. The random split used
+  here does not remove them, so copies of the same image may appear in both the training and test sets, and the
+  test scores may be too optimistic. Removing duplicates before splitting and retraining is the first next step.
 - Some BUSI images contain text labels and the radiologist's measurement marks ("+" calipers) placed on the
   lesion. A model can learn these as shortcuts. The Grad-CAM maps here look lesion-focused, but a careful
   study would mask or crop these marks out.
@@ -180,6 +183,7 @@ breast-cancer-detection/
 ## References
 
 - W. Al-Dhabyani, M. Gomaa, H. Khaled, A. Fahmy. *Dataset of breast ultrasound images.* Data in Brief 28, 104863 (2020).
+- A. Pawłowska, P. Karwat, N. Żołek. *Letter to the Editor. Re: "Dataset of breast ultrasound images".* Data in Brief 48, 109247 (2023). [doi:10.1016/j.dib.2023.109247](https://doi.org/10.1016/j.dib.2023.109247)
 - R. R. Selvaraju et al. *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.* ICCV (2017).
 - M. Tan, Q. Le. *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks.* ICML (2019).
 - F. A. Spanhol et al. *A Dataset for Breast Cancer Histopathological Image Classification (BreakHis).* IEEE TBME (2016).

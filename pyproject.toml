@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-app = ["gradio>=4.44"]
+app = ["gradio>=5"]
 dev = ["pytest", "ruff"]
 
 [tool.setuptools.packages.find]
