@@ -42,13 +42,19 @@ lesion masks, which this project does not use.
 
 1. Download it from Kaggle: <https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset>
 2. Unzip it to `data/raw/Dataset_BUSI_with_GT/`
-3. Create stratified train / val / test splits (70 / 15 / 15):
+3. Download `dataset_comment_list.csv`, the published list of BUSI duplicates, from
+   <https://doi.org/10.17632/k8t3gnx9h6.1> (Pawłowska et al., CC BY 4.0)
+4. Remove duplicates and create stratified train / val / test splits (70 / 15 / 15):
 
 ```bash
-python scripts/prepare_busi.py --raw data/raw/Dataset_BUSI_with_GT --out data/processed
+python scripts/prepare_busi.py --raw data/raw/Dataset_BUSI_with_GT --out data/processed --duplicates-csv dataset_comment_list.csv
 # or a binary task (malignant vs non-malignant):
-python scripts/prepare_busi.py --raw data/raw/Dataset_BUSI_with_GT --out data/processed --binary
+python scripts/prepare_busi.py --raw data/raw/Dataset_BUSI_with_GT --out data/processed --duplicates-csv dataset_comment_list.csv --binary
 ```
+
+The script keeps one image from each group of duplicates, drops images that appear under two different labels, and
+lists everything it removed in `data/processed/removed_images.csv`. Without the CSV it still finds near-identical
+copies, but it can miss cropped or rescaled ones. Add `--keep-duplicates` to get the split used for the results below.
 
 **Other datasets:** any dataset arranged as `<root>/{train,val,test}/<class_name>/*.png` works without code
 changes, for example **BreakHis** (histopathology, benign vs malignant) or **CBIS-DDSM** (mammography).
@@ -95,7 +101,7 @@ python app/app.py --checkpoint outputs/busi_efficientnet/best.pt
 ## Results
 
 EfficientNet-B0 trained on BUSI, evaluated once on the held-out test split (118 images: 66 benign,
-32 malignant, 20 normal), with flip test-time augmentation. Training stopped early at epoch 26; the best
+32 malignant, 20 normal; made before duplicate removal was added), with flip test-time augmentation. Training stopped early at epoch 26; the best
 checkpoint (by validation AUC) came from epoch 19. Training took about 4 minutes on a Colab T4 GPU.
 Raw numbers are in [`results/busi_efficientnet/`](results/busi_efficientnet/).
 
@@ -152,7 +158,7 @@ breast-cancer-detection/
 ├── docs/images/               # figures for this README
 ├── results/                   # saved test metrics, training log and config
 ├── notebooks/                 # Colab training notebook
-├── scripts/prepare_busi.py    # raw BUSI → stratified splits
+├── scripts/prepare_busi.py    # raw BUSI → duplicates removed → stratified splits
 ├── src/bcd/
 │   ├── config.py              # YAML config + defaults
 │   ├── data.py                # transforms, datasets, loaders, class weights
@@ -171,9 +177,10 @@ breast-cancer-detection/
 
 - BUSI is small (780 images) and comes from a single hospital, so results may not carry over to other
   scanners or populations. External validation is needed.
-- BUSI contains duplicate images: Pawłowska et al. (2023) list 235 duplicated lesion images. The random split used
-  here does not remove them, so copies of the same image may appear in both the training and test sets, and the
-  test scores may be too optimistic. Removing duplicates before splitting and retraining is the first next step.
+- BUSI contains duplicate images: Pawłowska et al. (2023) found that 155 of the 780 images are copies of others. The
+  results above come from a split made before `prepare_busi.py` removed duplicates, so copies of the same image may
+  be in both the training and test sets, and the scores may be too optimistic. Retraining on the cleaned split is
+  the first next step.
 - Some BUSI images contain text labels and the radiologist's measurement marks ("+" calipers) placed on the
   lesion. A model can learn these as shortcuts. The Grad-CAM maps here look lesion-focused, but a careful
   study would mask or crop these marks out.
